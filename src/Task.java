@@ -3,12 +3,14 @@ public class Task {
     private String title;
     private String description;
     private String status; // "Pending" or "Completed"
+    public static final String STATUS_PENDING = "Pending";
+    public static final String STATUS_COMPLETED = "Completed";
 
     public Task(int id, String title, String description) {
         this.id = id;
         this.title = title;
         this.description = description;
-        this.status = "Pending";
+        this.status = STATUS_PENDING;
     }
 
     // Constructor used when loading from file
@@ -40,7 +42,7 @@ public class Task {
     }
 
     public void markCompleted() {
-        this.status = "Completed";
+        this.status = STATUS_COMPLETED;
     }
 
     // Convert task to a CSV line for saving
@@ -50,6 +52,6 @@ public class Task {
 
     @Override
     public String toString() {
-        return id + ". " + title + " - " + status;
+        return String.format("%d. %s - %s", id, title, status);
     }
 }
