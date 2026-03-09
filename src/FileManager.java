@@ -1,3 +1,5 @@
+import org.jetbrains.annotations.NotNull;
+
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,7 +12,7 @@ public class FileManager {
     }
 
     // Save all tasks to a CSV file
-    public void saveTasks(List<Task> tasks) {
+    public void saveTasks(@NotNull List<Task> tasks) {
         try {
             FileWriter writer = new FileWriter(filename);
             for (Task task : tasks) {

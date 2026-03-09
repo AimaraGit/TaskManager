@@ -77,12 +77,10 @@ public class TaskManager {
 
     // Helper method to find a task by its ID
     private Task findTaskById(int id) {
-        for (Task task : tasks) {
-            if (task.getId() == id) {
-                return task;
-            }
-        }
-        return null;
+        return tasks.stream()
+                .filter(task -> task.getId() == id)
+                .findFirst()
+                .orElse(null);
     }
 
     public List<Task> getAllTasks() {
